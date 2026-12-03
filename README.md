@@ -45,6 +45,10 @@ remain available on the same page.
 The monitor does not configure NUT, access USB directly, issue UPS control
 commands, or shut down the computer. There is no automatic updater or installer.
 
+If your NUT driver sometimes keeps running but stops talking to the UPS after a
+reboot or power event (`upsc` answers `Data stale`), the separate, optional
+[NUT driver watchdog](tools/nut-driver-watchdog/README.md) can restart it.
+
 ## Requirements
 
 - **Apple Silicon (arm64)** for the prepared app build; no Intel/universal ZIP

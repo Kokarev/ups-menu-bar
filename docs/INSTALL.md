@@ -123,6 +123,15 @@ UPS connection changes do not mix the open outage of one UPS with another.
    the app is stopped and retain the newer backup separately. Do not overwrite
    newer measurements without a separate decision about those data.
 
+## Optional: restart a stuck NUT driver
+
+If the menu shows stale data and `upsc <ups>` answers `Data stale` while the
+driver process is still running, the driver has lost the UPS (often after a
+reboot or power event). The optional root LaunchDaemon in
+[tools/nut-driver-watchdog](../tools/nut-driver-watchdog/README.md) checks once a
+minute and restarts the driver service with `launchctl kickstart -k`. It is not
+part of the app and is installed separately.
+
 ## Optional login startup and QA
 
 The app does not install a LaunchAgent. The inactive template
